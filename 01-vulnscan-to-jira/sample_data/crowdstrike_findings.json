@@ -1,0 +1,66 @@
+{
+  "source": "crowdstrike_spotlight",
+  "generated_at": "2026-06-28T09:00:00Z",
+  "vulnerabilities": [
+    {
+      "id": "CS-88213",
+      "hostname": "web-prod-03",
+      "ip": "10.20.4.13",
+      "cve": "CVE-2026-2841",
+      "product": "Apache Struts 2.5.30",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "description": "Remote code execution via OGNL injection in Apache Struts.",
+      "remediation": "Upgrade Apache Struts to 6.4.0 or later.",
+      "first_seen": "2026-06-27"
+    },
+    {
+      "id": "CS-88240",
+      "hostname": "vpn-gw-01",
+      "ip": "10.20.1.2",
+      "cve": "CVE-2026-1170",
+      "product": "Cisco ASA 9.12 (downgraded)",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "description": "RCE possible due to a downgraded firmware version on the Cisco ASA.",
+      "remediation": "Upgrade firmware to the latest fixed release; disable legacy management interface.",
+      "first_seen": "2026-06-28"
+    },
+    {
+      "id": "CS-88251",
+      "hostname": "db-prod-01",
+      "ip": "10.20.5.9",
+      "cve": "CVE-2025-9942",
+      "product": "OpenSSL 3.0.2",
+      "severity": "High",
+      "cvss": 7.5,
+      "description": "Denial of service via crafted certificate chain.",
+      "remediation": "Update OpenSSL to 3.0.14 or later.",
+      "first_seen": "2026-06-25"
+    },
+    {
+      "id": "CS-88260",
+      "hostname": "web-prod-03",
+      "ip": "10.20.4.13",
+      "cve": "CVE-2026-0455",
+      "product": "nginx 1.21.0",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "description": "Information disclosure via verbose error responses.",
+      "remediation": "Disable verbose errors; upgrade nginx.",
+      "first_seen": "2026-06-26"
+    },
+    {
+      "id": "CS-88277",
+      "hostname": "jump-host-02",
+      "ip": "10.20.0.7",
+      "cve": "CVE-2024-3094",
+      "product": "xz-utils 5.6.0",
+      "severity": "Low",
+      "cvss": 3.1,
+      "description": "Backdoor risk in compromised xz-utils build (informational on this host).",
+      "remediation": "Verify package provenance; downgrade to 5.4.x.",
+      "first_seen": "2026-06-20"
+    }
+  ]
+}

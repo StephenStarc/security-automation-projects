@@ -1,0 +1,224 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2",
+  "value": [
+    {
+      "id": "da637700000000000001_-1234567890",
+      "providerAlertId": "da637700000000000001",
+      "title": "Suspicious PowerShell command line",
+      "category": "Execution",
+      "severity": "high",
+      "status": "new",
+      "determination": "unknown",
+      "serviceSource": "microsoftDefenderForEndpoint",
+      "detectionSource": "antivirus",
+      "createdDateTime": "2026-06-28T07:14:22.1234567Z",
+      "lastUpdateDateTime": "2026-06-28T07:18:05.7654321Z",
+      "description": "A PowerShell process executed an encoded command that downloads and runs content from a remote host. Encoded/obfuscated PowerShell is a common technique for fileless malware delivery.",
+      "recommendedActions": "Isolate the device. Review the full command line and parent process. Reset the user's credentials if compromise is confirmed.",
+      "mitreTechniques": ["T1059.001", "T1027"],
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.deviceEvidence",
+          "deviceDnsName": "FIN-WS-014.corp.contoso.com",
+          "riskScore": "high",
+          "osPlatform": "Windows11",
+          "mdeDeviceId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.userEvidence",
+          "userAccount": {
+            "accountName": "j.okafor",
+            "domainName": "CORP",
+            "userPrincipalName": "j.okafor@contoso.com"
+          }
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.processEvidence",
+          "processCommandLine": "powershell.exe -nop -w hidden -enc SQBFAFgAKABOAGUAdwAtAE8AYgBqAGUAYwB0...",
+          "parentProcessImageFile": { "fileName": "winword.exe" },
+          "imageFile": { "fileName": "powershell.exe", "sha256": "f1d2d2f924e986ac86fdf7b36c94bcdf32beec15" }
+        }
+      ]
+    },
+    {
+      "id": "da637700000000000002_-1234567891",
+      "providerAlertId": "da637700000000000002",
+      "title": "Credential dumping via LSASS memory access",
+      "category": "CredentialAccess",
+      "severity": "high",
+      "status": "new",
+      "determination": "unknown",
+      "serviceSource": "microsoftDefenderForEndpoint",
+      "detectionSource": "edr",
+      "createdDateTime": "2026-06-28T08:02:41.0000000Z",
+      "lastUpdateDateTime": "2026-06-28T08:03:10.0000000Z",
+      "description": "A process opened a handle to LSASS (Local Security Authority Subsystem Service) memory in a way consistent with credential theft tools such as Mimikatz. LSASS holds plaintext and hashed credentials in memory.",
+      "recommendedActions": "Isolate the device immediately. Treat all credentials used on this host as compromised and force a reset. Hunt for lateral movement from this device.",
+      "mitreTechniques": ["T1003.001"],
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.deviceEvidence",
+          "deviceDnsName": "DC-01.corp.contoso.com",
+          "riskScore": "high",
+          "osPlatform": "WindowsServer2022",
+          "mdeDeviceId": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1"
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.userEvidence",
+          "userAccount": {
+            "accountName": "svc-backup",
+            "domainName": "CORP",
+            "userPrincipalName": "svc-backup@contoso.com"
+          }
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.processEvidence",
+          "processCommandLine": "rundll32.exe C:\\Windows\\Temp\\comsvcs.dll, MiniDump 712 C:\\Windows\\Temp\\lsass.dmp full",
+          "parentProcessImageFile": { "fileName": "cmd.exe" },
+          "imageFile": { "fileName": "rundll32.exe", "sha256": "9b74c9897bac770ffc029102a200c5de1f7d3f3b" }
+        }
+      ]
+    },
+    {
+      "id": "da637700000000000003_-1234567892",
+      "providerAlertId": "da637700000000000003",
+      "title": "Malware was detected",
+      "category": "Malware",
+      "severity": "medium",
+      "status": "new",
+      "determination": "malware",
+      "serviceSource": "microsoftDefenderForEndpoint",
+      "detectionSource": "antivirus",
+      "createdDateTime": "2026-06-28T06:45:00.0000000Z",
+      "lastUpdateDateTime": "2026-06-28T06:45:30.0000000Z",
+      "description": "Microsoft Defender Antivirus detected and quarantined a known trojan (Trojan:Win32/Wacatac) on the device. The file was blocked before execution.",
+      "recommendedActions": "Confirm the file was quarantined. Run a full scan. Identify how the file reached the device (email, USB, download).",
+      "mitreTechniques": ["T1204.002"],
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.deviceEvidence",
+          "deviceDnsName": "MKT-WS-031.corp.contoso.com",
+          "riskScore": "medium",
+          "osPlatform": "Windows10",
+          "mdeDeviceId": "c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2"
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.fileEvidence",
+          "fileDetails": {
+            "fileName": "invoice_2026.pdf.exe",
+            "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+            "filePath": "C:\\Users\\a.silva\\Downloads"
+          }
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.userEvidence",
+          "userAccount": {
+            "accountName": "a.silva",
+            "domainName": "CORP",
+            "userPrincipalName": "a.silva@contoso.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "da637700000000000004_-1234567893",
+      "providerAlertId": "da637700000000000004",
+      "title": "Impossible travel activity",
+      "category": "InitialAccess",
+      "severity": "high",
+      "status": "new",
+      "determination": "unknown",
+      "serviceSource": "microsoftDefenderForCloudApps",
+      "detectionSource": "microsoftDefenderForCloudApps",
+      "createdDateTime": "2026-06-28T09:30:12.0000000Z",
+      "lastUpdateDateTime": "2026-06-28T09:31:00.0000000Z",
+      "description": "A user signed in from two geographically distant locations within a time window that makes physical travel between them impossible. This often indicates compromised credentials or token theft.",
+      "recommendedActions": "Confirm the sign-ins with the user. If unrecognized, revoke active sessions, force a password reset, and require re-registration of MFA.",
+      "mitreTechniques": ["T1078"],
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.userEvidence",
+          "userAccount": {
+            "accountName": "p.nguyen",
+            "domainName": "CORP",
+            "userPrincipalName": "p.nguyen@contoso.com"
+          }
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.ipEvidence",
+          "ipAddress": "203.0.113.45",
+          "countryLetterCode": "NG"
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.ipEvidence",
+          "ipAddress": "198.51.100.22",
+          "countryLetterCode": "US"
+        }
+      ]
+    },
+    {
+      "id": "da637700000000000005_-1234567894",
+      "providerAlertId": "da637700000000000005",
+      "title": "Anti-malware scan interrupted",
+      "category": "DefenseEvasion",
+      "severity": "low",
+      "status": "new",
+      "determination": "unknown",
+      "serviceSource": "microsoftDefenderForEndpoint",
+      "detectionSource": "antivirus",
+      "createdDateTime": "2026-06-28T05:10:00.0000000Z",
+      "lastUpdateDateTime": "2026-06-28T05:10:20.0000000Z",
+      "description": "A scheduled anti-malware scan was interrupted before completion. This is usually benign (reboot, sleep) but can occasionally indicate an attempt to evade detection.",
+      "recommendedActions": "Re-run the scan. Investigate only if interruptions are repeated or correlated with other alerts.",
+      "mitreTechniques": ["T1562.001"],
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.deviceEvidence",
+          "deviceDnsName": "ENG-WS-008.corp.contoso.com",
+          "riskScore": "low",
+          "osPlatform": "Windows11",
+          "mdeDeviceId": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3"
+        }
+      ]
+    },
+    {
+      "id": "da637700000000000006_-1234567895",
+      "providerAlertId": "da637700000000000006",
+      "title": "Ransomware-linked file encryption behavior detected",
+      "category": "Impact",
+      "severity": "high",
+      "status": "new",
+      "determination": "unknown",
+      "serviceSource": "microsoftDefenderForEndpoint",
+      "detectionSource": "edr",
+      "createdDateTime": "2026-06-28T10:05:55.0000000Z",
+      "lastUpdateDateTime": "2026-06-28T10:06:40.0000000Z",
+      "description": "A process rapidly modified and renamed a large number of files with an unusual extension, consistent with ransomware encryption. File-system mass-modification at high speed is a strong impact indicator.",
+      "recommendedActions": "Isolate the device immediately. Disable the affected account. Identify the encrypting process and stop it. Begin incident response and check backups.",
+      "mitreTechniques": ["T1486"],
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.deviceEvidence",
+          "deviceDnsName": "FILE-SRV-02.corp.contoso.com",
+          "riskScore": "high",
+          "osPlatform": "WindowsServer2019",
+          "mdeDeviceId": "e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4"
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.processEvidence",
+          "processCommandLine": "C:\\Users\\Public\\svchost.exe -e -all",
+          "parentProcessImageFile": { "fileName": "explorer.exe" },
+          "imageFile": { "fileName": "svchost.exe", "sha256": "da39a3ee5e6b4b0d3255bfef95601890afd80709" }
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.userEvidence",
+          "userAccount": {
+            "accountName": "r.haddad",
+            "domainName": "CORP",
+            "userPrincipalName": "r.haddad@contoso.com"
+          }
+        }
+      ]
+    }
+  ]
+}

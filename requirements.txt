@@ -1,0 +1,8 @@
+# Core demo runs on the Python standard library alone (no install needed).
+# These unlock the REAL-API paths and richer features:
+
+requests          # real Jira / CrowdStrike / Defender REST calls
+anthropic         # optional AI triage summaries (Claude)
+boto3             # real AWS Security Hub / GuardDuty / IAM / S3
+feedparser        # zero-day advisory bot: parse CVE / Hacker News RSS feeds
+python-dotenv     # load .env automatically

@@ -1,0 +1,22 @@
+# Secrets — NEVER commit these
+.env
+*.env
+!.env.example
+
+# Local mock state
+.mock_jira_store.json
+**/.mock_jira_store.json
+
+# Generated artifacts
+**/triage_report.md
+**/*_report.md
+**/out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store

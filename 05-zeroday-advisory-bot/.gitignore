@@ -1,0 +1,11 @@
+# Local de-dup / mock state — regenerated on each run, never commit
+.advisory_state.json
+.mock_jira_store.json
+
+# Generated artifacts
+advisory_report.md
+out/
+
+# Python
+__pycache__/
+*.py[cod]

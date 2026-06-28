@@ -1,0 +1,40 @@
+{
+  "source": "nessus",
+  "scan_name": "Weekly Internal Range 10.20.0.0/16",
+  "report_date": "2026-06-28",
+  "findings": [
+    {
+      "plugin_id": "199421",
+      "host": "10.20.4.13",
+      "asset_name": "web-prod-03",
+      "risk_factor": "Critical",
+      "cvss3_base_score": 9.8,
+      "cve": "CVE-2026-2841",
+      "plugin_name": "Apache Struts OGNL Injection RCE",
+      "synopsis": "The remote web server is affected by a remote code execution vulnerability.",
+      "solution": "Upgrade Apache Struts to 6.4.0 or later."
+    },
+    {
+      "plugin_id": "200115",
+      "host": "10.20.7.41",
+      "asset_name": "mail-relay-01",
+      "risk_factor": "High",
+      "cvss3_base_score": 8.1,
+      "cve": "CVE-2026-3322",
+      "plugin_name": "Exim SMTP Heap Overflow",
+      "synopsis": "A mail server component is vulnerable to a heap overflow.",
+      "solution": "Update Exim to the latest patched version."
+    },
+    {
+      "plugin_id": "188903",
+      "host": "10.20.5.9",
+      "asset_name": "db-prod-01",
+      "risk_factor": "High",
+      "cvss3_base_score": 7.5,
+      "cve": "CVE-2025-9942",
+      "plugin_name": "OpenSSL Certificate Chain DoS",
+      "synopsis": "The remote service is affected by a denial of service vulnerability.",
+      "solution": "Update OpenSSL to 3.0.14 or later."
+    }
+  ]
+}

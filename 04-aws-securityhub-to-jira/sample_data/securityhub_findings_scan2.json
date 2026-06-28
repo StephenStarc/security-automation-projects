@@ -1,0 +1,251 @@
+{
+  "ScanLabel": "scan-2 next-day 2026-06-29 (SSH 0.0.0.0/0 remediated)",
+  "Findings": [
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:subscription/aws-foundational-security-best-practices/v/1.0.0/S3.2/finding/a1b2c3d4-0001",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/S3.2",
+      "AwsAccountId": "111122223333",
+      "Types": ["Software and Configuration Checks/AWS Security Best Practices"],
+      "CreatedAt": "2026-06-28T08:55:00.000Z",
+      "UpdatedAt": "2026-06-29T08:55:00.000Z",
+      "Severity": { "Label": "CRITICAL", "Normalized": 90 },
+      "Title": "S3 bucket allows public read access",
+      "Description": "The S3 bucket 'acme-customer-exports' has a bucket policy and ACL that permit public (anonymous) read access, exposing object contents to the internet.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Enable S3 Block Public Access at the account and bucket level and remove the public-read ACL/policy grants.",
+          "Url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "Security Hub" },
+      "Resources": [
+        {
+          "Type": "AwsS3Bucket",
+          "Id": "arn:aws:s3:::acme-customer-exports",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:product/aws/guardduty/finding/g0001",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/guardduty",
+      "GeneratorId": "CryptoCurrency:EC2/BitcoinTool.B!DNS",
+      "AwsAccountId": "111122223333",
+      "Types": ["TTPs/Command and Control"],
+      "CreatedAt": "2026-06-28T07:40:00.000Z",
+      "UpdatedAt": "2026-06-29T07:40:00.000Z",
+      "Severity": { "Label": "HIGH", "Normalized": 70 },
+      "Title": "EC2 instance is querying a domain associated with Bitcoin mining",
+      "Description": "GuardDuty detected EC2 instance i-0abc123def4567890 querying a domain name associated with Bitcoin cryptocurrency mining activity, a strong indicator the host is compromised and running a cryptominer.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Isolate the instance, snapshot for forensics, terminate it, and rotate any IAM credentials it had access to.",
+          "Url": "https://docs.aws.amazon.com/guardduty/latest/ug/cryptocurrency-ec2-bitcointool.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "GuardDuty" },
+      "Resources": [
+        {
+          "Type": "AwsEc2Instance",
+          "Id": "arn:aws:ec2:us-east-1:111122223333:instance/i-0abc123def4567890",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:product/aws/guardduty/finding/g0002",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/guardduty",
+      "GeneratorId": "UnauthorizedAccess:IAMUser/MaliciousIPCaller.Custom",
+      "AwsAccountId": "111122223333",
+      "Types": ["Effects/Resource Consumption", "TTPs/Initial Access"],
+      "CreatedAt": "2026-06-28T06:10:00.000Z",
+      "UpdatedAt": "2026-06-29T06:10:00.000Z",
+      "Severity": { "Label": "HIGH", "Normalized": 75 },
+      "Title": "API called from a known malicious IP by IAM user svc-deploy",
+      "Description": "GuardDuty observed IAM user 'svc-deploy' making AWS API calls from an IP address on a custom threat list. Combined with no key rotation, this strongly suggests the access key has been stolen and is being used by an attacker.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Immediately deactivate and delete the access key for svc-deploy, review CloudTrail for actions taken, and issue a fresh least-privilege key.",
+          "Url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_unauthorized.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "GuardDuty" },
+      "Resources": [
+        {
+          "Type": "AwsIamAccessKey",
+          "Id": "arn:aws:iam::111122223333:user/svc-deploy",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamAccessKey": { "UserName": "svc-deploy", "Status": "Active" }
+          }
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:subscription/cis-aws-foundations-benchmark/v/1.2.0/1.1/finding/r0001",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "cis-aws-foundations-benchmark/v/1.2.0/1.1",
+      "AwsAccountId": "111122223333",
+      "Types": ["Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark"],
+      "CreatedAt": "2026-06-28T05:00:00.000Z",
+      "UpdatedAt": "2026-06-29T05:00:00.000Z",
+      "Severity": { "Label": "CRITICAL", "Normalized": 88 },
+      "Title": "Root account used to make API calls",
+      "Description": "CloudTrail shows the AWS account root user (111122223333) was used to perform console/API actions. Root should be locked away with hardware MFA and never used for day-to-day operations.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Stop using the root user, enable hardware MFA on root, create IAM users/roles for operational work, and alert on any future root usage.",
+          "Url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "Security Hub" },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:111122223333",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:subscription/aws-foundational-security-best-practices/v/1.0.0/EC2.19/finding/sg0001",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/EC2.19",
+      "AwsAccountId": "111122223333",
+      "Types": ["Software and Configuration Checks/AWS Security Best Practices"],
+      "CreatedAt": "2026-06-28T04:30:00.000Z",
+      "UpdatedAt": "2026-06-29T09:10:00.000Z",
+      "Severity": { "Label": "HIGH", "Normalized": 72 },
+      "Title": "Security group allows unrestricted SSH (0.0.0.0/0 on port 22)",
+      "Description": "Security group sg-0a1b2c3d4e5f had an inbound rule permitting TCP port 22 from 0.0.0.0/0. The offending rule has been removed; AWS Config re-evaluated the resource as compliant and archived the finding.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Restrict port 22 to known administrative CIDRs or move to SSM Session Manager; remove the 0.0.0.0/0 rule.",
+          "Url": "https://docs.aws.amazon.com/securityhub/latest/userguide/ec2-controls.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "Config" },
+      "Resources": [
+        {
+          "Type": "AwsEc2SecurityGroup",
+          "Id": "arn:aws:ec2:us-east-1:111122223333:security-group/sg-0a1b2c3d4e5f",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ARCHIVED",
+      "Workflow": { "Status": "RESOLVED" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:subscription/aws-foundational-security-best-practices/v/1.0.0/IAM.3/finding/iam0001",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/IAM.3",
+      "AwsAccountId": "111122223333",
+      "Types": ["Software and Configuration Checks/AWS Security Best Practices"],
+      "CreatedAt": "2026-06-28T03:15:00.000Z",
+      "UpdatedAt": "2026-06-29T03:15:00.000Z",
+      "Severity": { "Label": "MEDIUM", "Normalized": 50 },
+      "Title": "IAM access key for ci-bot has not been rotated in 400 days",
+      "Description": "IAM user 'ci-bot' has an active access key older than 90 days (last rotated 400 days ago). Long-lived static keys increase the blast radius if leaked.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Rotate the access key, adopt short-lived credentials via IAM roles / STS, and enforce a 90-day rotation policy.",
+          "Url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "Security Hub" },
+      "Resources": [
+        {
+          "Type": "AwsIamAccessKey",
+          "Id": "arn:aws:iam::111122223333:user/ci-bot",
+          "Partition": "aws",
+          "Region": "us-east-1",
+          "Details": {
+            "AwsIamAccessKey": { "UserName": "ci-bot", "Status": "Active" }
+          }
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:product/aws/inspector/finding/insp0001",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/inspector",
+      "GeneratorId": "inspector2",
+      "AwsAccountId": "111122223333",
+      "Types": ["Software and Configuration Checks/Vulnerabilities/CVE"],
+      "CreatedAt": "2026-06-28T02:00:00.000Z",
+      "UpdatedAt": "2026-06-29T02:00:00.000Z",
+      "Severity": { "Label": "HIGH", "Normalized": 71 },
+      "Title": "CVE-2024-3094 (xz-utils backdoor) on container image api-gateway:1.4",
+      "Description": "Amazon Inspector found the compromised xz-utils 5.6.0 build (CVE-2024-3094) in the container image api-gateway:1.4 pushed to ECR. This is a supply-chain backdoor enabling remote code execution.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Rebuild the image with a patched xz-utils (<=5.4.x or fixed 5.6.2), rescan, and redeploy; verify package provenance in CI.",
+          "Url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "Inspector" },
+      "Resources": [
+        {
+          "Type": "AwsEcrContainerImage",
+          "Id": "arn:aws:ecr:us-east-1:111122223333:repository/api-gateway/sha256:5f1a2b",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    },
+    {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:111122223333:subscription/aws-foundational-security-best-practices/v/1.0.0/IAM.1/finding/iam0002",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "aws-foundational-security-best-practices/v/1.0.0/IAM.1",
+      "AwsAccountId": "111122223333",
+      "Types": ["Software and Configuration Checks/AWS Security Best Practices"],
+      "CreatedAt": "2026-06-28T01:05:00.000Z",
+      "UpdatedAt": "2026-06-29T01:05:00.000Z",
+      "Severity": { "Label": "HIGH", "Normalized": 68 },
+      "Title": "IAM policy allows full administrative privileges (Action:* Resource:*)",
+      "Description": "Customer-managed policy 'developer-admin' grants Action:* on Resource:* and is attached to 6 users. This over-privileged policy violates least privilege and dramatically widens the blast radius of any compromised credential.",
+      "Remediation": {
+        "Recommendation": {
+          "Text": "Replace the wildcard policy with scoped, least-privilege permissions per role; use IAM Access Analyzer to right-size based on actual usage.",
+          "Url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        }
+      },
+      "ProductFields": { "aws/securityhub/ProductName": "Security Hub" },
+      "Resources": [
+        {
+          "Type": "AwsIamPolicy",
+          "Id": "arn:aws:iam::111122223333:policy/developer-admin",
+          "Partition": "aws",
+          "Region": "us-east-1"
+        }
+      ],
+      "RecordState": "ACTIVE",
+      "Workflow": { "Status": "NEW" }
+    }
+  ]
+}
