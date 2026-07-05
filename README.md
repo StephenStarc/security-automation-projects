@@ -38,7 +38,7 @@ The hard part in all of them is the same and it's the part that matters:
 issue, re-runs — and you still get exactly one ticket per real finding, plus
 auto-close when a finding is remediated.
 
-## The architecture layers (know this for interviews)
+## The architecture layers
 
 ```
 SCANNERS / SENSORS        AGGREGATOR              AUTOMATION (these projects)   TICKETING
@@ -59,8 +59,7 @@ python3 *.py            # runs offline on mock data
 
 Real mode: `cp .env.example .env`, fill in credentials, install `requirements.txt`.
 
-## Security note (and an interview talking point)
+## Security note
 
 Secrets live in environment variables (`.env`, gitignored) — **never committed**.
-There's a `.env.example` with blanks. "Secrets in the repo" is one of the most
-common developer mistakes; this repo demonstrates the right habit.
+There's a `.env.example` with blanks, so no credential ever lands in the repo.

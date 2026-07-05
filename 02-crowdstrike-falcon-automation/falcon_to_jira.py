@@ -31,7 +31,7 @@ Usage:
     python3 falcon_to_jira.py --only vulnerabilities # Spotlight CVEs only
     python3 falcon_to_jira.py --min-severity High    # only ticket High+
 
-Why this exists (interview framing):
+Why this exists:
     A SOC analyst can face hundreds of Falcon detections a day plus a rolling
     Spotlight backlog. Reading each one, judging severity, and opening a Jira
     ticket by hand is hours of repetitive work — and it duplicates tickets when
@@ -211,8 +211,7 @@ def ai_summary(f: dict) -> str:
     Draft a short, human-readable risk summary for the ticket.
 
     If ANTHROPIC_API_KEY is set we ask Claude; otherwise we fall back to a
-    deterministic template so the pipeline always runs. In the interview this
-    is the 'automation using AI' talking point -- but the framing matters:
+    deterministic template so the pipeline always runs. The framing matters:
     the AI DRAFTS the write-up to save analyst time. A human still validates
     severity and exploitability. AI accelerates, it does not decide.
     """

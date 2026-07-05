@@ -13,7 +13,7 @@ into it, and everything lands in one common schema (ASFF). This automation sits
 the underlying finding is remediated.
 
 Same shape as Project 1 (VulnScan → Jira), but for the cloud side of the house.
-It runs offline with mock ASFF data so it can be demoed anywhere, and flips to
+It runs offline with mock ASFF data so it can be run anywhere, and flips to
 real `boto3` Security Hub + real Jira APIs with env vars.
 
 ---
@@ -143,82 +143,6 @@ You don't need a paid scanner to get real findings into Security Hub:
 
 Both run against an AWS **free-tier** account, so the whole project can be made
 genuinely real at zero cost.
-
----
-
-## How to explain this in the interview (say it in this order)
-
-**1. The layers — "scanner ≠ aggregator" (lead with this; it shows you understand the architecture):**
-> "The thing people get wrong is treating scanners and aggregators as the same
-> layer. **Scanners and sensors** — Qualys, Nessus, GuardDuty, Inspector, Config —
-> each find a *specific* class of problem. **AWS Security Hub is the aggregator**:
-> all of those feed into it, and it normalizes everything into one schema called
-> **ASFF**. So Security Hub is like a normalized inbox for cloud security
-> findings. My automation sits **after** the aggregator — it reads ASFF out of
-> Security Hub and routes it to Jira. Project 1 did this for vuln scanners;
-> this one does it for the cloud side."
-
-**2. The delta / close-on-remediation logic (this is the part that proves it's a real pipeline, not a one-shot script):**
-> "The interesting part isn't creating a ticket — it's the **delta between scans**.
-> I fingerprint each finding by **account + resource + finding-type**, so the same
-> issue gets the same ID every run. Then: a **new** finding creates a ticket; a
-> finding I've **seen before and is still active** just gets a comment, no
-> duplicate; and a finding that's now **`RecordState=ARCHIVED` or
-> `Workflow.Status=RESOLVED`** — meaning it was fixed — makes me **close** the
-> Jira ticket automatically. So when someone remediates a public S3 bucket or
-> tightens a security group, the ticket closes itself on the next scan. Compare
-> old scan to new scan, and create / comment / close accordingly."
-
-**3. The attacker-side connection (shows you understand both *detecting* and *exploiting* — this is what an AppSec interviewer wants):**
-> "These aren't abstract checklist items — I picked findings that chain into a
-> real attack. The GuardDuty `UnauthorizedAccess:IAMUser` finding is what stolen
-> IAM credentials look like in practice. And the classic way they get stolen is
-> **SSRF**: an app with a server-side-request-forgery bug gets tricked into
-> fetching `http://169.254.169.254/latest/meta-data/iam/security-credentials/` —
-> the EC2 **instance metadata endpoint** — which hands back temporary IAM creds
-> for the instance's role. The attacker now has those creds and calls AWS APIs,
-> which is exactly the GuardDuty finding. The fix is **IMDSv2**, which requires a
-> session token and blocks the naive SSRF fetch. So I can both *detect* the
-> compromise via Security Hub **and** explain *how* the creds got stolen and how
-> to prevent it."
-
-**4. The AI angle — framed correctly (the warning was: don't oversell AI):**
-> "There's an optional Claude pass that writes a 2-sentence business-risk summary
-> on each ticket so the analyst doesn't have to. I treat it as a **drafting aid** —
-> it accelerates the boring write-up, but a human still validates severity and
-> exploitability before acting, and it **never auto-closes** a ticket; only the
-> AWS-confirmed remediation state does that. **AI accelerates the analysis, it
-> doesn't make the decision.** If the API key isn't set it falls back to a
-> deterministic template, so the pipeline always runs."
-
-## Likely follow-up questions + answers
-
-- **"What's ASFF and why does it matter?"** → AWS Security Finding Format: the
-  single normalized schema Security Hub puts *every* finding into, regardless of
-  which scanner produced it. That's the whole point of an aggregator — I write
-  one `normalize()` and it handles GuardDuty, Inspector, Config, Prowler, all of
-  it.
-- **"How do you avoid duplicate tickets if the scan runs hourly?"** → fingerprint
-  is `(account, resource, finding-type)` and I search before creating. Re-running
-  never duplicates — demo'd: run twice, second run creates zero.
-- **"What happens when something is fixed?"** → AWS sets `RecordState=ARCHIVED`
-  or `Workflow.Status=RESOLVED`; my delta detects that and closes the Jira
-  ticket. No stale tickets for resolved issues. Demo'd with the second scan file.
-- **"What if a resolved finding falls below your severity floor?"** → I still
-  process resolved findings even below `--min-severity`, otherwise a fixed
-  low-severity issue would leave its ticket open forever. Closing always wins.
-- **"How does this get real findings?"** → `boto3 securityhub.get_findings()`
-  with the standard credential chain (env / shared config / IAM role) + an
-  `AWS_REGION`. For free, Prowler scans an AWS free-tier account and pushes ASFF
-  straight into Security Hub.
-- **"Why fingerprint on resource, not the AWS finding Id?"** → the AWS `Id` can
-  change across scans/regenerations; `(account, resource, finding-type)` is
-  stable for the same underlying issue, which is what de-dup and close-on-fix
-  need.
-- **"How is this different from Project 1?"** → same pipeline philosophy
-  (normalize → triage → fingerprint → de-dup → ticket), but for the **cloud**
-  aggregator instead of a vuln scanner, plus the **close-on-remediation** delta
-  that Project 1 didn't need.
 
 ---
 

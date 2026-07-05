@@ -23,7 +23,7 @@ Usage:
     python3 defender_to_jira.py --min-severity high   # only ticket High+
     python3 defender_to_jira.py sample_data/defender_alerts.json
 
-Why this exists (interview framing):
+Why this exists:
     Defender XDR is the EDR/SIEM. Microsoft Graph Security is the API in front
     of it. The automation pulls alerts, enriches each with the affected device,
     user and MITRE technique, triages, de-dupes, and opens exactly one Jira
@@ -190,8 +190,7 @@ def ai_summary(f: dict) -> str:
     Write a short, human-readable risk summary for the ticket.
 
     If ANTHROPIC_API_KEY is set we ask Claude; otherwise we fall back to a
-    deterministic template so the pipeline always runs. In the interview this
-    is your 'automation using AI' talking point -- but note the AI ACCELERATES
+    deterministic template so the pipeline always runs. Note the AI ACCELERATES
     the write-up, it does NOT decide severity or response. A human validates.
     """
     api_key = os.environ.get("ANTHROPIC_API_KEY")

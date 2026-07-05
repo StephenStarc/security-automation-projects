@@ -22,11 +22,11 @@ Usage:
     CVE_SOURCE=rss python3 zeroday_advisory_bot.py      # live Hacker News RSS
     python3 zeroday_advisory_bot.py --jira              # also open tracking tickets
 
-Why this exists (interview framing):
+Why this exists:
     A scanner tells you about a box AFTER you own the vuln. This works the other
     way: a CVE drops on Hacker News this morning, and within minutes you know
     *which of your assets are affected, which team owns them, and an email is
-    drafted asking them to confirm their version* -- including the senior's
+    drafted asking them to confirm their version* -- including the classic
     "downgraded firmware" Cisco case, where a box that was rolled back to an old
     version is silently exposed again. AI drafts the plain-English risk; a human
     validates and sends. AI accelerates, it does not decide.
@@ -178,7 +178,7 @@ def _sev_from_cvss(score) -> str:
 # 2. VERSION COMPARISON  --  the core of "are we actually affected?".
 # ---------------------------------------------------------------------------
 #
-# This is the part that makes the senior's "downgraded version" case work. A
+# This is the part that makes the "downgraded version" case work. A
 # product name match is NOT enough -- a box on a DOWNGRADED firmware below the
 # fixed version is exposed, while a box already patched above it is not. We
 # compare versions numerically so "affected if running_version < fixed_version".

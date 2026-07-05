@@ -16,7 +16,7 @@ Usage:
     python3 vulnscan_to_jira.py sample_data/nessus_findings.json
     python3 vulnscan_to_jira.py --min-severity High  # only ticket High+
 
-Why this exists (interview framing):
+Why this exists:
     Pulling scan reports, triaging them and opening a Jira ticket per finding
     is ~2-3 hours of manual work a day. This pipeline does it end-to-end on one
     command, is idempotent (re-runs never duplicate tickets), and uses an AI
@@ -118,9 +118,9 @@ def ai_summary(f: dict) -> str:
     Write a short, human-readable risk summary for the ticket.
 
     If ANTHROPIC_API_KEY is set we ask Claude; otherwise we fall back to a
-    deterministic template so the pipeline always runs. In the interview this
-    is your 'automation using AI' talking point -- but note you VALIDATE the
-    output, you don't blindly trust it.
+    deterministic template so the pipeline always runs. The AI only DRAFTS the
+    write-up to save time -- you still VALIDATE the output, you don't blindly
+    trust it. AI accelerates the analysis, it does not decide.
     """
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if api_key:

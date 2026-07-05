@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // AI summary — optional Claude pass with a deterministic template fallback.
 //
-// Framing (this is the interview talking point): the AI DRAFTS the human-
+// Framing: the AI DRAFTS the human-
 // readable write-up to save analyst time. A human still validates severity and
 // exploitability. AI accelerates the analysis, it does not make the call — and
 // with no API key the pipeline still runs on the deterministic template, so it

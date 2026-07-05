@@ -152,10 +152,10 @@ def ai_summary(f: dict) -> str:
     Write a short, human-readable risk summary for the ticket.
 
     If ANTHROPIC_API_KEY is set we ask Claude; otherwise we fall back to a
-    deterministic template so the pipeline always runs offline. In the interview
-    this is the 'AI accelerates, doesn't decide' talking point -- the model
-    drafts the write-up to save analyst time, but a human still validates
-    severity and exploitability before acting. It never auto-closes a ticket.
+    deterministic template so the pipeline always runs offline. AI accelerates,
+    it doesn't decide -- the model drafts the write-up to save analyst time,
+    but a human still validates severity and exploitability before acting. It
+    never auto-closes a ticket.
     """
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if api_key:
